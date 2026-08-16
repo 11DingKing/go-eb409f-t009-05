@@ -71,10 +71,10 @@ func (d *Dispatch) CloseWorkOrder(id string) (*domain.WorkOrder, error) {
 	if err != nil {
 		return nil, err
 	}
+	prev := wo.State
 	if err := wo.Close(d.Clock.Now()); err != nil {
 		return nil, err
 	}
-	prev := wo.State
 	if err := d.Store.SaveWorkOrder(wo); err != nil {
 		return nil, err
 	}
